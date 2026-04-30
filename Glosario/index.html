@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Glosario Frontend</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+</head>
+<body>
+    <header class="header">
+        <div class="container">
+            <h1>Glosario Frontend</h1>
+            <p>Conceptos fundamentales del desarrollo web moderno</p>
+            <div class="search-container">
+                <input type="text" id="searchInput" placeholder="Buscar término..." aria-label="Buscar en el glosario">
+                <span class="search-icon">🔍</span>
+            </div>
+        </div>
+    </header>
+
+    <nav class="alphabet-nav" aria-label="Navegación alfabética">
+        <div class="container" id="alphabetContainer">
+            <!-- Letras generadas por JS -->
+        </div>
+    </nav>
+
+    <main class="main-content container">
+        <dl id="glossaryContainer" class="glossary-list">
+            <!-- Contenido generado dinámicamente -->
+        </dl>
+        
+        <div id="noResults" class="no-results hidden">
+            <div class="no-results-icon">🤔</div>
+            <p>No se encontraron términos para la búsqueda "<strong id="searchQuery"></strong>"</p>
+            <button id="clearSearch" class="btn">Limpiar búsqueda</button>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <p>Desarrollado con ♥ y Vanilla JS</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
