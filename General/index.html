@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard General de Proyectos</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+</head>
+<body>
+    <header>
+        <h1>Dashboard General</h1>
+        <p>Panel de previsualización de proyectos Frontend</p>
+    </header>
+
+    <nav>
+        <h2>Proyectos</h2>
+        <ul id="projectList">
+            <li><button data-url="../Glosario/index.html" class="active">Proyecto 1: Glosario</button></li>
+            <li><button data-url="../Linea-tiempo/index.html">Proyecto 2: Línea de Tiempo</button></li>
+            <li><button data-url="../Web-Capas/index.html">Proyecto 3: Documentación Bash</button></li>
+        </ul>
+    </nav>
+
+    <main>
+        <article>
+            <iframe id="projectFrame" src="../Glosario/index.html" title="Vista del proyecto"></iframe>
+        </article>
+    </main>
+
+    <footer>
+        <p>Estructura semántica implementada con CSS Grid &copy; 2026</p>
+    </footer>
+
+    <script src="js/script.js"></script>
+</body>
+</html>
