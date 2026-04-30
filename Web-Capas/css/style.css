@@ -1,0 +1,285 @@
+/* CSS Variables: Dark Terminal Palette */
+:root {
+    --bg-app: #0d1117;
+    --bg-sidebar: #161b22;
+    --bg-card: #21262d;
+    --bg-input: #0d1117;
+    --border-default: #30363d;
+    --border-hover: #484f58;
+    
+    --text-primary: #c9d1d9;
+    --text-secondary: #8b949e;
+    --text-accent: #58a6ff;
+    
+    --btn-bg: #21262d;
+    --btn-hover: #30363d;
+    --success-color: #2ea043;
+    
+    --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+    --font-mono: ui-monospace, SFMono-Regular, SF Mono, Menlo, Consolas, Liberation Mono, monospace;
+    
+    --sidebar-width: 280px;
+}
+
+/* Base styles */
+body {
+    margin: 0;
+    padding: 0;
+    font-family: var(--font-sans);
+    background-color: var(--bg-app);
+    color: var(--text-primary);
+    line-height: 1.6;
+    scroll-behavior: smooth;
+}
+
+/* App Layout Layers */
+#app {
+    display: flex;
+    min-height: 100vh;
+}
+
+#sidebar {
+    width: var(--sidebar-width);
+    background-color: var(--bg-sidebar);
+    border-right: 1px solid var(--border-default);
+    position: fixed;
+    top: 0;
+    bottom: 0;
+    left: 0;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    z-index: 100;
+}
+
+#content {
+    flex: 1;
+    margin-left: var(--sidebar-width);
+    padding: 3rem 4rem;
+    max-width: 1200px;
+}
+
+/* Sidebar UI */
+.sidebar-header {
+    padding: 1.5rem;
+    border-bottom: 1px solid var(--border-default);
+}
+
+.sidebar-header h2 {
+    margin: 0;
+    color: var(--text-primary);
+    font-size: 1.4rem;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.sidebar-header h2::before {
+    content: '>$';
+    color: var(--text-accent);
+    font-family: var(--font-mono);
+}
+
+.sidebar-search {
+    padding: 1rem;
+    border-bottom: 1px solid var(--border-default);
+}
+
+.sidebar-search input {
+    width: 100%;
+    padding: 0.6rem 0.8rem;
+    background-color: var(--bg-input);
+    border: 1px solid var(--border-default);
+    border-radius: 6px;
+    color: var(--text-primary);
+    font-size: 0.95rem;
+    outline: none;
+    box-sizing: border-box;
+    transition: border-color 0.2s;
+}
+
+.sidebar-search input:focus {
+    border-color: var(--text-accent);
+}
+
+.sidebar-nav {
+    padding: 1rem 0;
+    display: flex;
+    flex-direction: column;
+}
+
+.nav-link {
+    padding: 0.6rem 1.5rem;
+    color: var(--text-secondary);
+    text-decoration: none;
+    font-size: 0.95rem;
+    transition: all 0.2s;
+    border-left: 3px solid transparent;
+}
+
+.nav-link:hover, .nav-link.active {
+    color: var(--text-primary);
+    background-color: rgba(139, 148, 158, 0.1);
+    border-left-color: var(--text-accent);
+}
+
+/* Content UI */
+.content-header {
+    margin-bottom: 4rem;
+}
+
+.content-header h1 {
+    font-size: 2.8rem;
+    margin: 0 0 0.5rem 0;
+    letter-spacing: -1px;
+}
+
+.content-header p {
+    font-size: 1.2rem;
+    color: var(--text-secondary);
+    margin: 0;
+}
+
+/* Sections */
+.section-container {
+    margin-bottom: 5rem;
+}
+
+.section-container h2 {
+    font-size: 1.8rem;
+    border-bottom: 1px solid var(--border-default);
+    padding-bottom: 0.5rem;
+    margin-bottom: 2rem;
+    color: var(--text-primary);
+}
+
+/* Command Entries */
+.command-entry {
+    background-color: var(--bg-sidebar);
+    border: 1px solid var(--border-default);
+    border-radius: 8px;
+    padding: 1.5rem;
+    margin-bottom: 1.5rem;
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.command-entry:hover {
+    box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+    border-color: var(--border-hover);
+}
+
+.command-header {
+    margin-bottom: 1.5rem;
+}
+
+.command-header h3 {
+    font-family: var(--font-mono);
+    color: var(--text-accent);
+    margin: 0 0 0.5rem 0;
+    font-size: 1.3rem;
+}
+
+.command-header p {
+    margin: 0;
+    color: var(--text-primary);
+    font-size: 1rem;
+}
+
+/* Code Blocks */
+.code-section {
+    margin-top: 1.2rem;
+}
+
+.code-label {
+    display: inline-block;
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--text-secondary);
+    margin-bottom: 0.5rem;
+    font-weight: 600;
+}
+
+.code-block {
+    position: relative;
+    background-color: var(--bg-app);
+    border: 1px solid var(--border-default);
+    border-radius: 6px;
+    padding: 1rem;
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 1rem;
+}
+
+.code-block code {
+    font-family: var(--font-mono);
+    font-size: 0.9rem;
+    color: #e6edf3;
+    white-space: pre-wrap;
+    word-break: break-all;
+    flex: 1;
+    margin: 0;
+}
+
+.copy-btn {
+    background-color: var(--btn-bg);
+    color: var(--text-secondary);
+    border: 1px solid var(--border-default);
+    padding: 0.4rem 0.8rem;
+    border-radius: 4px;
+    font-size: 0.8rem;
+    cursor: pointer;
+    transition: all 0.2s;
+    flex-shrink: 0;
+}
+
+.copy-btn:hover {
+    background-color: var(--btn-hover);
+    color: var(--text-primary);
+    border-color: var(--text-secondary);
+}
+
+.copy-btn.copied {
+    background-color: var(--success-color);
+    color: white;
+    border-color: var(--success-color);
+}
+
+/* Responsive Layout */
+@media (max-width: 768px) {
+    #app {
+        flex-direction: column;
+    }
+    
+    #sidebar {
+        width: 100%;
+        position: static;
+        height: auto;
+        border-right: none;
+        border-bottom: 1px solid var(--border-default);
+    }
+    
+    #content {
+        margin-left: 0;
+        padding: 2rem 1.5rem;
+    }
+    
+    .content-header h1 {
+        font-size: 2.2rem;
+    }
+    
+    .command-entry {
+        padding: 1.2rem;
+    }
+    
+    .code-block {
+        flex-direction: column;
+    }
+    
+    .copy-btn {
+        align-self: flex-end;
+        margin-top: 0.5rem;
+    }
+}

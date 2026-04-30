@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bash Docs - Documentación Técnica</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    
+    <div id="app">
+        
+        <!-- SIDEBAR DE NAVEGACIÓN -->
+        <div id="sidebar">
+            <div class="sidebar-header">
+                <h2>Bash Docs</h2>
+            </div>
+            <div class="sidebar-search">
+                <input type="text" id="searchInput" placeholder="Buscar comando o descripción..." aria-label="Buscador de comandos">
+            </div>
+            <nav id="sidebarNav" class="sidebar-nav">
+                <!-- Links de navegación generados dinámicamente -->
+            </nav>
+        </div>
+
+        <!-- CONTENIDO PRINCIPAL -->
+        <div id="content">
+            <header class="content-header">
+                <h1>Documentación de Bash</h1>
+                <p>Referencia técnica para desarrollo, scripting y administración de sistemas.</p>
+            </header>
+            
+            <!-- Contenedor donde se insertarán las capas de secciones -->
+            <div id="documentationContainer"></div>
+        </div>
+
+    </div>
+
+    <!-- SCRIPT PRINCIPAL -->
+    <script src="js/script.js"></script>
+</body>
+</html>
